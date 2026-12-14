@@ -1,0 +1,31 @@
+name: Emulator diagnostics
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm; nproc; free -g; df -h /
+      - name: Install emulator and image
+        run: |
+          SDK=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $SDK/sdkmanager --licenses >/dev/null
+          $SDK/sdkmanager --install emulator platform-tools 'system-images;android-34;google_apis;x86_64' >/dev/null
+          $ANDROID_HOME/emulator/emulator -version | head -3
+          echo no | $SDK/avdmanager create avd --force -n diag --package 'system-images;android-34;google_apis;x86_64'
+      - name: Run emulator for 4 minutes
+        run: |
+          $ANDROID_HOME/emulator/emulator -accel-check || true
+          nohup $ANDROID_HOME/emulator/emulator -avd diag -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -verbose > emu.log 2>&1 &
+          for i in $(seq 1 24); do sleep 10; echo "t=$((i*10))s: $($ANDROID_HOME/platform-tools/adb devices | tail -n +2 | tr '\n' ' ') boot=$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed 2>/dev/null)"; done
+          echo "---- emulator log (tail) ----"
+          tail -80 emu.log
+          pgrep -a qemu || echo "no qemu process"

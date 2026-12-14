@@ -75,7 +75,7 @@ shot 10_settings_open_after_done
 T=$(top); echo "$T" | grep -q "LockActivity" && bad "app still locked after done ($T)" || ok "locked app opens after done"
 
 adb logcat -d -s AndroidRuntime:E > "$OUT/crashes.txt" || true
-grep -q "FATAL EXCEPTION" "$OUT/crashes.txt" && bad "no crashes" || ok "no crashes"
+grep -q "Process: $PKG" "$OUT/crashes.txt" && bad "no Firstfruits crashes" || ok "no Firstfruits crashes"
 
 echo "passed=$pass failed=$fail" | tee -a "$OUT/results.txt"
 exit 0

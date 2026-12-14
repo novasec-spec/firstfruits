@@ -161,7 +161,7 @@ private fun PrayerSession(onEnd: () -> Unit) {
         Text(p.title, style = MaterialTheme.typography.headlineLarge)
         Text(p.prompt, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Text(
-            "“${Bible.verse(p.ref) ?: ""}”  ${p.ref}",
+            "“${Bible.quote(p.ref)}”  ${p.ref}",
             fontFamily = Scripture, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, color = Dawn.Cream.copy(alpha = 0.85f),
         )
         if (step == steps.lastIndex) {
@@ -209,7 +209,7 @@ private fun PrayerList(items: List<PrayerItem>) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = text, onValueChange = { text = it }, singleLine = true,
-                placeholder = { Text("Someone or something to pray for") },
+                placeholder = { Text("A name or a need") },
                 modifier = Modifier.weight(1f),
             )
             IconButton(onClick = { Store.addPrayer(text); text = "" }, enabled = text.isNotBlank()) {

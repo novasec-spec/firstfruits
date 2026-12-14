@@ -25,7 +25,7 @@ adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.x
 grep -q "Firstfruits" "$OUT/setup.xml" && ok "setup screen shows" || bad "setup screen shows"
 
 # Lock the Settings app and the Contacts app for the test
-main --es test_block com.android.settings,com.android.contacts --ez test_reset true --es open today
+main --es test_block com.android.settings,com.google.android.contacts,com.android.contacts --ez test_reset true --es open today
 shot 02_today_locked
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/today.xml" >/dev/null 2>&1
 grep -q "apps are resting" "$OUT/today.xml" && ok "today shows apps resting" || bad "today shows apps resting"
@@ -44,7 +44,8 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 T=$(top); echo "$T" | grep -qi "settings" && bad "back escapes to locked app ($T)" || ok "back does not open locked app"
 
 # A second locked app
-adb shell monkey -p com.android.contacts -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 4
+CONTACTS=$(adb shell pm list packages | grep -o "com.google.android.contacts\|com.android.contacts" | head -1); echo "contacts app: $CONTACTS"
+adb shell monkey -p "$CONTACTS" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 4
 T=$(top); echo "$T" | grep -q "LockActivity" && ok "second locked app covered" || bad "second locked app covered ($T)"
 
 # An app that isn't locked opens normally

@@ -132,7 +132,7 @@ private fun LockScreen(
             Surface(color = Dawn.Card, shape = RoundedCornerShape(20.dp)) {
                 Column(Modifier.padding(22.dp)) {
                     Text(
-                        "“" + (Bible.verse(ref) ?: "") + "”",
+                        "“" + Bible.quote(ref) + "”",
                         fontFamily = Scripture, fontStyle = FontStyle.Italic,
                         style = MaterialTheme.typography.bodyLarge,
                     )
@@ -171,7 +171,7 @@ private fun LockScreen(
         }
     }
 
-    if (emergency) EmergencyDialog(appLabel, verse = Bible.verse(ref) ?: "", ref = ref.toString(),
+    if (emergency) EmergencyDialog(appLabel, verse = Bible.quote(ref), ref = ref.toString(),
         onDismiss = { emergency = false }, onGrant = { emergency = false; onEmergency() })
 }
 

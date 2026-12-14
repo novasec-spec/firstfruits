@@ -97,7 +97,9 @@ class MainActivity : ComponentActivity() {
     private fun handle(intent: Intent?) {
         intent ?: return
         if (BuildConfig.TEST_HOOKS) testHooks(intent)
-        when (intent.getStringExtra(EXTRA_OPEN)) {
+        val open = intent.getStringExtra(EXTRA_OPEN) ?: return
+        pickingApps = open == "apps"
+        when (open) {
             "read" -> tab = Tab.READ
             "pray" -> tab = Tab.PRAY
             "journal" -> tab = Tab.JOURNAL

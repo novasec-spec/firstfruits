@@ -170,8 +170,9 @@ private fun StepCard(
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Text(detail, color = Dawn.Mist, style = MaterialTheme.typography.bodyMedium)
             }
-            if (done) OutlinedButton(onClick = onClick) { Text(action) }
-            else Button(onClick = onClick) { Text(action) }
         }
+        Spacer(Modifier.height(12.dp))
+        if (done) OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(action) }
+        else Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) { Text(action) }
     }
 }

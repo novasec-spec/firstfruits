@@ -46,7 +46,7 @@ fun VerseCard(ref: Bible.Ref, label: String = "Verse of the day") {
         Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Dawn.Mist)
         Spacer(Modifier.height(8.dp))
         Text(
-            "“" + (Bible.verse(ref) ?: "") + "”",
+            "“" + Bible.quote(ref) + "”",
             fontFamily = Scripture, fontStyle = FontStyle.Italic,
             style = MaterialTheme.typography.bodyLarge,
         )

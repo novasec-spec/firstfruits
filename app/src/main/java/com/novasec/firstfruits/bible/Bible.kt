@@ -50,6 +50,11 @@ object Bible {
 
     fun verse(ref: Ref): String? = runCatching { all()[ref.book][ref.chapter - 1][ref.verse - 1] }.getOrNull()
 
+    /** A verse quoted on its own: a trailing comma, colon or semicolon becomes a full stop. */
+    fun quote(ref: Ref): String = (verse(ref) ?: "").trimEnd().let {
+        if (it.isNotEmpty() && it.last() in ",;:") it.dropLast(1) + "." else it
+    }
+
     fun wordCount(book: Int, chapter: Int) = chapter(book, chapter).sumOf { it.split(' ').size }
 
     fun name(book: Int, chapter: Int) = "${books[book]} $chapter"

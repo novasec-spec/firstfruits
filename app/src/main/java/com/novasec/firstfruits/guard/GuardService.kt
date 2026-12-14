@@ -27,6 +27,8 @@ class GuardService : AccessibilityService() {
         }
     }
 
+    private val followUp = Runnable { foreground?.let { check(it) } }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         Store.init(applicationContext)
@@ -51,7 +53,13 @@ class GuardService : AccessibilityService() {
         if (pkg == packageName) return
         if (!Store.isLocked(pkg)) return
         val now = System.currentTimeMillis()
-        if (pkg == lastShownPkg && now - lastShown < 800) return
+        if (pkg == lastShownPkg && now - lastShown < 800) {
+            // The app opened another screen right after the rest screen (a sign-in or
+            // splash screen, say). Look again once the pause is over, so it can't stay on top.
+            handler.removeCallbacks(followUp)
+            handler.postDelayed(followUp, 800 - (now - lastShown) + 100)
+            return
+        }
         lastShown = now
         lastShownPkg = pkg
         startActivity(
@@ -74,6 +82,7 @@ class GuardService : AccessibilityService() {
     override fun onDestroy() {
         running = false
         handler.removeCallbacks(recheck)
+        handler.removeCallbacks(followUp)
         super.onDestroy()
     }
 

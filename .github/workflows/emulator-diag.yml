@@ -14,13 +14,19 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm; nproc; free -g; df -h /
-      - name: Try system images
+      - name: Install emulator and image
         run: |
           SDK=$ANDROID_HOME/cmdline-tools/latest/bin
           yes | $SDK/sdkmanager --licenses >/dev/null || true
-          $SDK/sdkmanager --install emulator platform-tools >/dev/null && echo "emulator ok"
+          $SDK/sdkmanager --install emulator platform-tools >/dev/null
+          for t in 1 2 3; do $SDK/sdkmanager --install 'system-images;android-34;google_apis;x86_64' >/dev/null 2>&1 && break; echo "retry $t"; done
           $ANDROID_HOME/emulator/emulator -version | head -1
-          for img in 'system-images;android-34;google_apis;x86_64' 'system-images;android-34;default;x86_64' 'system-images;android-34;aosp_atd;x86_64' 'system-images;android-33;google_apis;x86_64' 'system-images;android-35;google_apis;x86_64'; do
-            if $SDK/sdkmanager --install "$img" > out.txt 2>&1; then echo "INSTALLED $img"; else echo "FAILED $img: $(grep -i -m1 'error\|warning' out.txt)"; fi
-          done
-          ls $ANDROID_HOME/system-images/*/* || true
+          echo no | $SDK/avdmanager create avd --force -n diag --package 'system-images;android-34;google_apis;x86_64' >/dev/null
+      - name: Run emulator for 4 minutes
+        run: |
+          $ANDROID_HOME/emulator/emulator -accel-check || true
+          nohup $ANDROID_HOME/emulator/emulator -avd diag -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > emu.log 2>&1 &
+          for i in $(seq 1 24); do sleep 10; echo "t=$((i*10))s: $($ANDROID_HOME/platform-tools/adb devices | tail -n +2 | tr '\n' ' ') boot=$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed 2>/dev/null)"; done
+          echo "---- emulator log (tail) ----"
+          tail -60 emu.log
+          pgrep -a qemu || echo "no qemu process"

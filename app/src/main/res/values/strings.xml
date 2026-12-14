@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Firstfruits</string>
+    <string name="guard_name">Firstfruits guard</string>
+    <string name="guard_description">Rests the apps you chose until you\'ve read your Bible and prayed today. It only checks which app is open. It never reads what\'s on your screen.</string>
+</resources>

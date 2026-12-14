@@ -51,6 +51,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Emulator libraries
+        run: |
+          # The emulator needs libpulse, which newer runner images no longer ship.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libpulse0 libxkbfile1 libxcb-cursor0 >/dev/null
+
       - name: Emulator check (Android 14)
         uses: reactivecircus/android-emulator-runner@v2
         with:

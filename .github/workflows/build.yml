@@ -32,7 +32,20 @@ jobs:
         run: ./gradlew --no-daemon testReleaseUnitTest
 
       - name: Build APKs
-        run: ./gradlew --no-daemon assembleRelease assembleCi
+        env:
+          FF_KEYSTORE_B64: ${{ secrets.FF_KEYSTORE_B64 }}
+          FF_STORE_PASSWORD: ${{ secrets.FF_STORE_PASSWORD }}
+          FF_KEY_ALIAS: ${{ secrets.FF_KEY_ALIAS }}
+          FF_KEY_PASSWORD: ${{ secrets.FF_KEY_PASSWORD }}
+        run: |
+          if [ -n "$FF_KEYSTORE_B64" ]; then
+            echo "$FF_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export FF_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+            echo "Signing with the private key from secrets"
+          else
+            echo "Signing with the starter key in keystore/ (public)"
+          fi
+          ./gradlew --no-daemon assembleRelease assembleCi
 
       - name: Publish to the "latest" pre-release
         env:

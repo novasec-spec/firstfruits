@@ -21,10 +21,20 @@ android {
 
     signingConfigs {
         create("firstfruits") {
-            storeFile = rootProject.file("keystore/firstfruits.jks")
-            storePassword = "firstfruits"
-            keyAlias = "firstfruits"
-            keyPassword = "firstfruits"
+            // A private key from the repo's secrets when one is set (see README),
+            // otherwise the starter key in keystore/, which is public now that the repo is.
+            val privateKey = System.getenv("FF_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+            if (privateKey != null) {
+                storeFile = file(privateKey)
+                storePassword = System.getenv("FF_STORE_PASSWORD")
+                keyAlias = System.getenv("FF_KEY_ALIAS")
+                keyPassword = System.getenv("FF_KEY_PASSWORD")
+            } else {
+                storeFile = rootProject.file("keystore/firstfruits.jks")
+                storePassword = "firstfruits"
+                keyAlias = "firstfruits"
+                keyPassword = "firstfruits"
+            }
         }
     }
 

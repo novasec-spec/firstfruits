@@ -25,3 +25,15 @@ Locally (needs the Android SDK): `./gradlew assembleRelease`.
 ## Credits
 
 Scripture text: King James Version (public domain), from the `kjv` npm package (MIT).
+
+## Signing key
+
+The repo is public, so the starter key in `keystore/` can be used by anyone. Builds use it
+until these four repository secrets are set (Settings > Secrets and variables > Actions):
+`FF_KEYSTORE_B64` (the .jks file in base64), `FF_STORE_PASSWORD`, `FF_KEY_ALIAS`, `FF_KEY_PASSWORD`.
+Make a key with:
+
+    keytool -genkeypair -v -keystore release.jks -alias firstfruits -keyalg RSA -keysize 4096 -validity 10000
+    base64 -w0 release.jks
+
+Switching keys means uninstalling the old Firstfruits once (its streak and journal are lost).

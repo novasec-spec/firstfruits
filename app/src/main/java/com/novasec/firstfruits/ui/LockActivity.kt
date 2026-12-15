@@ -16,6 +16,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -111,9 +112,9 @@ private fun LockScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(24.dp))
-            Icon(
+            GlassIcon(
                 if (s.dayComplete) Icons.Outlined.WbSunny else Icons.Outlined.Spa,
-                null, tint = Dawn.Gold, modifier = Modifier.size(44.dp)
+                size = 84.dp, iconSize = 40.dp,
             )
             Spacer(Modifier.height(16.dp))
             if (s.dayComplete) {
@@ -177,10 +178,7 @@ private fun LockScreen(
 
 @Composable
 private fun StepChip(label: String, done: Boolean, icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    Surface(
-        color = if (done) Dawn.Sage.copy(alpha = 0.25f) else Dawn.Card,
-        shape = RoundedCornerShape(50),
-    ) {
+    Box(Modifier.glass(RoundedCornerShape(50), tint = if (done) Dawn.Sage.copy(alpha = 0.22f) else Color.Transparent)) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(if (done) Icons.Outlined.CheckCircle else icon, null,
                 tint = if (done) Dawn.Sage else Dawn.Cream, modifier = Modifier.size(20.dp))

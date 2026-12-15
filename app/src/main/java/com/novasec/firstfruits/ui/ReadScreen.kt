@@ -139,7 +139,7 @@ private fun ChapterReader(book: Int, chapter: Int, header: String, onChangeBook:
 private fun TakeawayStep(refs: String, goPray: () -> Unit) {
     var text by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding().padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Icon(Icons.Outlined.Lightbulb, null, tint = Dawn.Gold, modifier = Modifier.size(36.dp))
+        GlassIcon(Icons.Outlined.Lightbulb, size = 60.dp, iconSize = 28.dp)
         Text("What stood out to you?", style = MaterialTheme.typography.headlineLarge)
         Text("From $refs. One line is enough: a verse, a thought, a word for today.", color = Dawn.Mist)
         OutlinedTextField(
@@ -165,7 +165,7 @@ private fun ReadingDone(refs: String, prayDone: Boolean, goPray: () -> Unit, onM
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Outlined.AutoStories, null, tint = Dawn.Gold, modifier = Modifier.size(48.dp))
+        GlassIcon(Icons.Outlined.AutoStories, size = 84.dp, iconSize = 40.dp)
         Text("Reading done", style = MaterialTheme.typography.headlineLarge)
         Text(refs.ifEmpty { "Today's reading" }, color = Dawn.Mist)
         if (!prayDone) Button(onClick = goPray, modifier = Modifier.fillMaxWidth().height(50.dp)) {

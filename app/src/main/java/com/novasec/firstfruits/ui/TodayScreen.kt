@@ -48,8 +48,8 @@ fun TodayScreen(go: (Tab) -> Unit) {
             if (!guardOn) {
                 SoftCard(color = Dawn.Ember.copy(alpha = 0.35f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.GppMaybe, null, tint = Dawn.Gold)
-                        Spacer(Modifier.width(10.dp))
+                        GlassIcon(Icons.Outlined.GppMaybe, size = 40.dp)
+                        Spacer(Modifier.width(12.dp))
                         Text("The guard is off, so your apps aren't locked.", Modifier.weight(1f))
                     }
                     Spacer(Modifier.height(10.dp))
@@ -62,9 +62,9 @@ fun TodayScreen(go: (Tab) -> Unit) {
             // Status
             SoftCard(color = if (s.dayComplete) Dawn.Sage.copy(alpha = 0.22f) else Dawn.Card) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        if (s.dayComplete) Icons.Outlined.LockOpen else Icons.Outlined.Lock, null,
-                        tint = if (s.dayComplete) Dawn.Sage else Dawn.Gold, modifier = Modifier.size(28.dp)
+                    GlassIcon(
+                        if (s.dayComplete) Icons.Outlined.LockOpen else Icons.Outlined.Lock,
+                        tint = if (s.dayComplete) Dawn.Sage else Dawn.Gold, size = 48.dp,
                     )
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
@@ -162,8 +162,9 @@ private fun StepCard(
 ) {
     SoftCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            ProgressRing(progress, size = 52.dp, stroke = 5.dp) {
-                Icon(if (done) Icons.Outlined.Check else icon, null, tint = if (done) Dawn.Sage else Dawn.Cream)
+            ProgressRing(progress, size = 56.dp, stroke = 4.dp) {
+                GlassIcon(if (done) Icons.Outlined.Check else icon, tint = if (done) Dawn.Sage else Dawn.Gold,
+                    size = 42.dp, iconSize = 21.dp)
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {

@@ -63,8 +63,8 @@ fun PrayScreen(goToday: () -> Unit) {
                 SoftCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ProgressRing(if (s.prayDone) 1f else s.prayerSecondsToday.toFloat() / s.prayerGoalSeconds, size = 64.dp) {
-                            Icon(if (s.prayDone) Icons.Outlined.Check else Icons.Outlined.VolunteerActivism, null,
-                                tint = if (s.prayDone) Dawn.Sage else Dawn.Cream)
+                            GlassIcon(if (s.prayDone) Icons.Outlined.Check else Icons.Outlined.VolunteerActivism,
+                                tint = if (s.prayDone) Dawn.Sage else Dawn.Gold, size = 48.dp)
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
@@ -157,7 +157,7 @@ private fun PrayerSession(onEnd: () -> Unit) {
                 Text("of ${s.prayerMinutes}:00", color = Dawn.Mist, style = MaterialTheme.typography.bodySmall)
             }
         }
-        Icon(p.icon, null, tint = Dawn.Gold, modifier = Modifier.size(34.dp))
+        GlassIcon(p.icon, size = 64.dp, iconSize = 30.dp)
         Text(p.title, style = MaterialTheme.typography.headlineLarge)
         Text(p.prompt, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
         Text(

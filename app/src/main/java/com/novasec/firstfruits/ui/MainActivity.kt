@@ -54,20 +54,10 @@ class MainActivity : ComponentActivity() {
                 } else if (pickingApps) {
                     AppPickerScreen(onClose = { pickingApps = false })
                 } else {
+                    DawnBackground {
                     Scaffold(
-                        containerColor = Dawn.Night,
-                        bottomBar = {
-                            NavigationBar(containerColor = Dawn.Deep) {
-                                Tab.entries.forEach { t ->
-                                    NavigationBarItem(
-                                        selected = tab == t,
-                                        onClick = { tab = t },
-                                        icon = { Icon(t.icon, null) },
-                                        label = { Text(t.label) },
-                                    )
-                                }
-                            }
-                        },
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                        bottomBar = { GlassBottomBar(tab) { tab = it } },
                     ) { pad ->
                         Box(Modifier.padding(pad).consumeWindowInsets(pad)) {
                             when (tab) {
@@ -78,6 +68,7 @@ class MainActivity : ComponentActivity() {
                                 Tab.SETTINGS -> SettingsScreen(pickApps = { pickingApps = true })
                             }
                         }
+                    }
                     }
                 }
             }

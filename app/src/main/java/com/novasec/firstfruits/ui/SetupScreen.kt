@@ -82,7 +82,7 @@ private fun Welcome() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(40.dp))
-        Icon(Icons.Outlined.WbTwilight, null, tint = Dawn.Gold, modifier = Modifier.size(64.dp))
+        GlassIcon(Icons.Outlined.WbTwilight, size = 104.dp, iconSize = 52.dp)
         Spacer(Modifier.height(18.dp))
         Text("Firstfruits", style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(10.dp))

@@ -41,8 +41,8 @@ fun JournalScreen() {
                 items(answered, key = { it.id }) { p ->
                     SoftCard {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.CheckCircle, null, tint = Dawn.Sage)
-                            Spacer(Modifier.width(10.dp))
+                            GlassIcon(Icons.Outlined.CheckCircle, tint = Dawn.Sage, size = 36.dp)
+                            Spacer(Modifier.width(12.dp))
                             Column {
                                 Text(p.text, style = MaterialTheme.typography.titleMedium)
                                 Text("Asked ${p.created} · answered ${p.answered}", color = Dawn.Mist,
@@ -63,8 +63,8 @@ fun JournalScreen() {
                 items(entries, key = { it.time }) { e ->
                     SoftCard {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(if (e.kind == "reading") Icons.Outlined.MenuBook else Icons.Outlined.VolunteerActivism,
-                                null, tint = Dawn.Gold, modifier = Modifier.size(18.dp))
+                            GlassIcon(if (e.kind == "reading") Icons.Outlined.MenuBook else Icons.Outlined.VolunteerActivism,
+                                size = 28.dp, iconSize = 15.dp, glow = false)
                             Spacer(Modifier.width(8.dp))
                             Text(e.ref, color = Dawn.Gold, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                             Text(runCatching { LocalDate.parse(e.day).format(fmt) }.getOrDefault(e.day),
@@ -82,7 +82,7 @@ fun JournalScreen() {
 @Composable
 private fun Empty(text: String) {
     Column(Modifier.fillMaxWidth().padding(top = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(Icons.Outlined.EditNote, null, tint = Dawn.Mist, modifier = Modifier.size(40.dp))
+        GlassIcon(Icons.Outlined.EditNote, tint = Dawn.Mist, size = 72.dp, iconSize = 34.dp)
         Spacer(Modifier.height(10.dp))
         Text(text, color = Dawn.Mist)
     }

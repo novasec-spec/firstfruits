@@ -60,8 +60,8 @@ fun SettingsScreen(pickApps: () -> Unit) {
             if (!loosen) {
                 SoftCard(color = Dawn.Gold.copy(alpha = 0.15f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Shield, null, tint = Dawn.Gold)
-                        Spacer(Modifier.width(10.dp))
+                        GlassIcon(Icons.Outlined.Shield, size = 40.dp)
+                        Spacer(Modifier.width(12.dp))
                         Text("Commitment lock is on. Until you've read and prayed today, settings can only get stricter.")
                     }
                 }
@@ -77,9 +77,9 @@ fun SettingsScreen(pickApps: () -> Unit) {
             SectionTitle("Guard", Icons.Outlined.Security)
             SoftCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (guardOn) Icons.Outlined.VerifiedUser else Icons.Outlined.GppMaybe, null,
-                        tint = if (guardOn) Dawn.Sage else Dawn.Gold)
-                    Spacer(Modifier.width(10.dp))
+                    GlassIcon(if (guardOn) Icons.Outlined.VerifiedUser else Icons.Outlined.GppMaybe,
+                        tint = if (guardOn) Dawn.Sage else Dawn.Gold, size = 40.dp)
+                    Spacer(Modifier.width(12.dp))
                     Text(if (guardOn) "Firstfruits guard is on" else "Firstfruits guard is off")
                 }
                 Spacer(Modifier.height(10.dp))

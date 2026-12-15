@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- rising sun -->
+    <path android:fillColor="#E9B872"
+        android:pathData="M34,62 A20,20 0 0,1 74,62 Z" />
+    <!-- rays -->
+    <path android:strokeColor="#E9B872" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M54,30 L54,36 M33,39 L37,43 M75,39 L71,43 M25,56 L30,56 M83,56 L78,56" />
+    <!-- horizon -->
+    <path android:strokeColor="#F6EBD9" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M28,66 L80,66" />
+    <!-- open book pages -->
+    <path android:strokeColor="#F6EBD9" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M36,74 Q45,70 54,75 Q63,70 72,74" />
+</vector>

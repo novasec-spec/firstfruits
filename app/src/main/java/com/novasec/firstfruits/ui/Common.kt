@@ -24,17 +24,17 @@ import com.novasec.firstfruits.bible.Bible
 
 @Composable
 fun SoftCard(modifier: Modifier = Modifier, color: Color = Dawn.Card, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier.fillMaxWidth(), color = color, shape = RoundedCornerShape(20.dp)) {
-        Column(Modifier.padding(18.dp), content = content)
-    }
+    // Glass card; a colour other than the default card colour tints the glass.
+    val tint = if (color == Dawn.Card) Color.Transparent else color
+    Column(modifier.fillMaxWidth().glass(RoundedCornerShape(22.dp), tint = tint).padding(18.dp), content = content)
 }
 
 @Composable
 fun SectionTitle(text: String, icon: ImageVector? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) {
         if (icon != null) {
-            Icon(icon, null, tint = Dawn.Gold, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
+            GlassIcon(icon, size = 28.dp, iconSize = 15.dp, glow = false)
+            Spacer(Modifier.width(10.dp))
         }
         Text(text, style = MaterialTheme.typography.titleMedium, color = Dawn.Gold)
     }

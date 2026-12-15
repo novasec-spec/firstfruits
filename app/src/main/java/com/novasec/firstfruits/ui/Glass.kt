@@ -96,10 +96,10 @@ fun GlassIcon(
         Box(
             Modifier
                 .align(Alignment.TopCenter)
-                .padding(top = size * 0.08f)
-                .size(width = size * 0.5f, height = size * 0.2f)
+                .padding(top = size * 0.07f)
+                .size(width = size * 0.42f, height = size * 0.13f)
                 .background(
-                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f), Color.Transparent)),
+                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.Transparent)),
                     RoundedCornerShape(50),
                 )
         )
